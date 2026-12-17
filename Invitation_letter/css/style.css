@@ -1,0 +1,307 @@
+/* =========================================
+   RESET & BASE VARIABLES
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #f7f4f8;
+  --bg-card: #ffffff;
+  --text-main: #231f20;
+  --text-muted: #4b4453;
+  --accent-plum: #5b3a7c;
+  --accent-plum-hover: #482c64;
+  --border-plum: #5a3d6e;
+  --shadow-card: 0 8px 24px rgba(58, 38, 77, 0.06);
+  --font-sans:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(215, 198, 227, 0.28) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      rgba(235, 213, 196, 0.26) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 50% 92%,
+      rgba(203, 189, 218, 0.22) 0%,
+      transparent 50%
+    );
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================
+   PAGE WRAPPER & HEADER
+   ========================================= */
+.page-wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.hero-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.title-img {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto 10px;
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+/* =========================================
+   MAIN LAYOUT (FLOWERS + CENTER CARDS)
+   ========================================= */
+.content-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 260px) minmax(300px, 470px) minmax(
+      150px,
+      260px
+    );
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.flower-side {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flower-img {
+  width: 100%;
+  max-width: 245px;
+  opacity: 0.96;
+  transition: transform 0.3s ease;
+}
+
+.flower-left .flower-img:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.flower-right .flower-img:hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+/* =========================================
+   CARDS COLUMN
+   ========================================= */
+.cards-column {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-plum);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  padding: 24px 26px;
+}
+
+/* =========================================
+   INVITATION CARD
+   ========================================= */
+.invitation-card {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.letter-body p {
+  margin-bottom: 10px;
+}
+
+.greeting {
+  margin-bottom: 12px;
+}
+
+.date-details {
+  margin: 12px 0 14px;
+}
+
+.date-details p {
+  margin-bottom: 4px;
+}
+
+.closing {
+  margin-bottom: 18px;
+}
+
+.gcal-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 18px;
+  background-color: var(--accent-plum);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 5px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.gcal-button:hover {
+  background-color: var(--accent-plum-hover);
+}
+
+.gcal-button:active {
+  transform: scale(0.99);
+}
+
+.cal-icon {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   OUTFIT & COLOR PALETTE CARD
+   ========================================= */
+.outfit-card {
+  text-align: center;
+  padding: 22px 24px 24px;
+}
+
+.outfit-title {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.outfit-img {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin: 0 auto 18px;
+}
+
+.palette-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px 22px;
+}
+
+.swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #3c3542;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.swatch-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   TABLET & MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 960px) {
+  .content-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cards-column {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .flower-side {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 24px 14px 48px;
+  }
+
+  .title-img {
+    max-width: 320px;
+  }
+
+  .card {
+    padding: 20px 18px;
+  }
+
+  .invitation-card {
+    font-size: 0.84rem;
+  }
+
+  .outfit-img {
+    max-width: 270px;
+  }
+
+  .palette-row {
+    gap: 14px 16px;
+  }
+
+  .swatch-circle {
+    width: 24px;
+    height: 24px;
+  }
+}
