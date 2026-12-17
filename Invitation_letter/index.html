@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Our Little Date Invitation</title>
 
-    <!-- Google Fonts: Sans-serif untuk subjudul & label, Monospace untuk isi surat -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,16 +28,21 @@
 
       <!-- Area Utama: Bunga Kiri | Kartu Undangan & Outfit | Bunga Kanan -->
       <section class="content-layout">
-        <!-- Bunga Kiri -->
+        <!-- Bunga Kiri + Speech Bubble (muncul ke atas) -->
         <div class="flower-side flower-left">
-          <img
-            src="assets/flower-left.png"
-            alt="Decorative flowers"
-            class="flower-img"
-          />
+          <div class="flower-interactive" tabindex="0">
+            <img
+              src="assets/flower-left.png"
+              alt="Decorative flowers on the left"
+              class="flower-img"
+            />
+            <div class="speech-bubble bubble-left" role="tooltip">
+              <span class="typewriter-text"></span><span class="cursor">|</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Kolom Tengah (2 Kartu) -->
+        <!-- Kolom Tengah: Kartu Surat & Kartu Outfit -->
         <div class="cards-column">
           <!-- Kartu 1: Surat Undangan -->
           <article class="card invitation-card">
@@ -50,7 +54,7 @@
                 <p><strong>Save the date:</strong></p>
                 <p>Saturday, December 26, 2026</p>
                 <p>From 4:00 PM onwards</p>
-                <p>At: A surprise location! </p>
+                <p>At: A surprise location! ✨</p>
               </div>
 
               <p class="closing">Can't wait to see you!</p>
@@ -85,27 +89,44 @@
             </a>
           </article>
 
-          <!-- Kartu 2: Outfit Theme & Color Palette (tanpa judul "Color Palette") -->
+          <!-- Kartu 2: Outfit Theme & Color Palette -->
           <article class="card outfit-card">
-            <h2 class="outfit-title"> OUTFIT THEME: CASUAL &amp; COZY </h2>
+            <h2 class="outfit-title">✨ OUTFIT THEME: CASUAL &amp; COZY ✨</h2>
 
-            <img
-              src="assets/outfit.png"
-              alt="Casual and cozy outfit inspiration"
-              class="outfit-img"
-            />
+            <!-- Hover (desktop) / Tap (HP & tablet) langsung pada gambar outfit -->
+            <div class="outfit-interactive" tabindex="0">
+              <img
+                src="assets/outfit.png"
+                alt="Casual and cozy outfit inspiration"
+                class="outfit-img"
+              />
+              <div class="outfit-inspo-box" role="tooltip">
+                <img
+                  src="assets/outfit-real.jpg"
+                  alt="Real outfit reference photo"
+                  class="inspo-photo"
+                />
+                <p class="inspo-caption">
+                  <span class="typewriter-text"></span
+                  ><span class="cursor">|</span>
+                </p>
               </div>
             </div>
           </article>
         </div>
 
-        <!-- Bunga Kanan -->
+        <!-- Bunga Kanan + Speech Bubble (muncul ke atas) -->
         <div class="flower-side flower-right">
-          <img
-            src="assets/flower-right.png"
-            alt="Decorative flowers"
-            class="flower-img"
-          />
+          <div class="flower-interactive" tabindex="0">
+            <img
+              src="assets/flower-right.png"
+              alt="Decorative flowers on the right"
+              class="flower-img"
+            />
+            <div class="speech-bubble bubble-right" role="tooltip">
+              <span class="typewriter-text"></span><span class="cursor">|</span>
+            </div>
+          </div>
         </div>
       </section>
     </main>

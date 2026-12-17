@@ -64,7 +64,7 @@ img {
 .page-wrapper {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 36px 20px 64px;
+  padding: 48px 20px 64px;
 }
 
 .hero-header {
@@ -92,8 +92,8 @@ img {
    ========================================= */
 .content-layout {
   display: grid;
-  grid-template-columns: minmax(150px, 260px) minmax(300px, 470px) minmax(
-      150px,
+  grid-template-columns: minmax(160px, 260px) minmax(300px, 470px) minmax(
+      160px,
       260px
     );
   align-items: center;
@@ -107,6 +107,15 @@ img {
   align-items: center;
 }
 
+.flower-interactive {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+}
+
 .flower-img {
   width: 100%;
   max-width: 245px;
@@ -114,12 +123,114 @@ img {
   transition: transform 0.3s ease;
 }
 
-.flower-left .flower-img:hover {
-  transform: translateY(-4px) rotate(-1deg);
+.flower-left .flower-interactive:hover .flower-img,
+.flower-left .flower-interactive.is-active .flower-img {
+  transform: translateY(-4px) rotate(-1.5deg);
 }
 
-.flower-right .flower-img:hover {
-  transform: translateY(-4px) rotate(1deg);
+.flower-right .flower-interactive:hover .flower-img,
+.flower-right .flower-interactive.is-active .flower-img {
+  transform: translateY(-4px) rotate(1.5deg);
+}
+
+/* =========================================
+   HAND-DRAWN SPEECH BUBBLE (MUNCUL KE ATAS)
+   ========================================= */
+.speech-bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  width: 255px;
+  min-height: 54px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+
+  border: 2.2px solid #231f20;
+  border-radius: 18px 22px 16px 24px / 22px 16px 20px 18px;
+  box-shadow: 0 6px 18px rgba(35, 31, 32, 0.08);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.96);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Ekor lancip menghadap ke bawah (ke arah bunga) */
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  width: 0;
+  height: 0;
+  border-top: 13px solid #231f20;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid #ffffff;
+}
+
+.bubble-left::before {
+  right: 36px;
+  border-left: 8px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+.bubble-left::after {
+  right: 37px;
+  border-left: 6px solid transparent;
+  border-right: 3px solid transparent;
+}
+
+.bubble-right::before {
+  left: 36px;
+  border-left: 4px solid transparent;
+  border-right: 8px solid transparent;
+}
+
+.bubble-right::after {
+  left: 37px;
+  border-left: 3px solid transparent;
+  border-right: 6px solid transparent;
+}
+
+.flower-interactive:hover .speech-bubble,
+.flower-interactive:focus-within .speech-bubble,
+.flower-interactive.is-active .speech-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.cursor {
+  display: inline-block;
+  margin-left: 1px;
+  font-weight: 700;
+  color: var(--accent-plum);
+  animation: blinkCursor 0.7s step-end infinite;
+}
+
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* =========================================
@@ -218,12 +329,103 @@ img {
   margin-bottom: 16px;
 }
 
-.outfit-img {
+/* Area interaktif hover/tap gambar outfit */
+.outfit-interactive {
+  position: relative;
+  display: inline-block;
   width: 100%;
   max-width: 340px;
+  margin: 0 auto 18px;
+  cursor: pointer;
+  outline: none;
+}
+
+.outfit-img {
+  width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  margin: 0 auto 18px;
+  transition: transform 0.25s ease;
+}
+
+.outfit-interactive:hover .outfit-img,
+.outfit-interactive.is-active .outfit-img {
+  transform: scale(1.02);
+}
+
+/* Textbox foto outfit asli (muncul ke atas) */
+.outfit-inspo-box {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  width: min(260px, 82vw);
+  padding: 12px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 2.2px solid #231f20;
+  border-radius: 14px 18px 14px 16px / 16px 14px 18px 14px;
+  box-shadow: 0 10px 26px rgba(35, 31, 32, 0.14);
+  text-align: left;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px) scale(0.96);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Ekor menghadap ke bawah ke arah gambar outfit */
+.outfit-inspo-box::before {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 13px solid #231f20;
+}
+
+.outfit-inspo-box::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 10px solid #ffffff;
+}
+
+.outfit-interactive:hover .outfit-inspo-box,
+.outfit-interactive:focus-within .outfit-inspo-box,
+.outfit-interactive.is-active .outfit-inspo-box {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.inspo-photo {
+  width: 100%;
+  aspect-ratio: 1152 / 2048;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.inspo-caption {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--text-main);
 }
 
 .palette-row {
@@ -262,7 +464,7 @@ img {
 @media (max-width: 960px) {
   .content-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 24px;
   }
 
   .cards-column {
@@ -271,13 +473,22 @@ img {
   }
 
   .flower-side {
-    display: none;
+    display: flex;
+  }
+
+  .flower-img {
+    max-width: 185px;
+  }
+
+  .speech-bubble {
+    width: min(260px, 76vw);
+    font-size: 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
   .page-wrapper {
-    padding: 24px 14px 48px;
+    padding: 36px 14px 56px;
   }
 
   .title-img {
@@ -292,7 +503,7 @@ img {
     font-size: 0.84rem;
   }
 
-  .outfit-img {
+  .outfit-interactive {
     max-width: 270px;
   }
 
