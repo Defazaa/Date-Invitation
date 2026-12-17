@@ -92,8 +92,8 @@ const dateEvent = {
 ## ✅ 4. Development Checklist
 
 ### Phase 1: Assets & Structure (`index.html`)
-- [x] Create the pastel-purple visual mockup.
-- [x] Prepare `title.png`, `flower-left.png`, and `flower-right.png`.
+- [ ] Create the pastel-purple visual mockup.
+- [ ] Prepare `title.png`, `flower-left.png`, and `flower-right.png`.
 - [ ] Organize `assets/`, `css/`, and `js/` folders in VS Code.
 - [ ] Build the semantic HTML layout in `index.html`.
 
