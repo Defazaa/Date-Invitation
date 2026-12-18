@@ -1,6 +1,6 @@
 # 💌 Our Little Date Invitation
 
-[![Status: In Progress](https://img.shields.io/badge/Status-In%20Progress-purple.svg)]()
+[![Status: Done](https://img.shields.io/badge/Status-In%20Progress-purple.svg)]()
 [![Tech: HTML/CSS/JS](https://img.shields.io/badge/Tech-HTML%20%7C%20CSS%20%7C%20JS-6b4c8a.svg)]()
 [![Feature: Google Calendar](https://img.shields.io/badge/Feature-Google%20Calendar-4285F4.svg)]()
 
